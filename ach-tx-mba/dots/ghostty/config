@@ -4,9 +4,9 @@ font-family-bold = "Iosevka Whiteletter XBd Ex"
 font-family-bold-italic = "Iosevka Whiteletter XBd Ex"
 
 cursor-style = block
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,no-title
 
 background-opacity = 0.9
 background-blur = true
 
-theme = Nightfox
+theme = dark:Nightfox,light:Dayfox

@@ -6,14 +6,16 @@
         "gen-luarc": "gen-luarc",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "oil-git": "oil-git",
+        "remark": "remark"
       },
       "locked": {
-        "lastModified": 1790868869,
-        "narHash": "sha256-sOCaiRT6270ueaCZ6nueEp/hl5zZAH13SROyLTv7ksM=",
+        "lastModified": 1796656707,
+        "narHash": "sha256-PsNZxfzlOQaMnzrsq9jO9MAASZAFrE4+6ob99RpdVlA=",
         "owner": "achuie",
         "repo": "config.nvim",
-        "rev": "6ff9270fcb433da81adc5529420634c52dd962f2",
+        "rev": "c5431e60851d031e63a15f4a1c01e14e4c88b845",
         "type": "github"
       },
       "original": {
@@ -344,6 +346,38 @@
         "owner": "NixOS",
         "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "oil-git": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791042691,
+        "narHash": "sha256-JqJ1t4Zk4ROUXnFvk63hJw18nq7rXQU5NxnP4HHWXpU=",
+        "owner": "malewicz1337",
+        "repo": "oil-git.nvim",
+        "rev": "8bab14df0b7db7a62fa75c8978d6181daed2f0a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "malewicz1337",
+        "repo": "oil-git.nvim",
+        "type": "github"
+      }
+    },
+    "remark": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796373526,
+        "narHash": "sha256-w8U1nryKHqOK7E0u+7iJbTf4gJj6rZoU9AXawsm2HGA=",
+        "owner": "smnatale",
+        "repo": "remark.nvim",
+        "rev": "bd7ac308ee085b983f84b37c00554f37f751de64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smnatale",
+        "repo": "remark.nvim",
         "type": "github"
       }
     },

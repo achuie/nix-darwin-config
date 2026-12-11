@@ -28,10 +28,8 @@ export FPATH
 # emulate sh -c '. /home/achuie/.nix-profile/etc/profile.d/nix.sh'
 
 ## uv
-source $HOME/.local/bin/env
-
-## git worktree helper
-[ -f $HOME/scripts/gwt ] && source <(gwt shellenv)
+# Only exists with the standalone uv installer; florisuga gets uv from nix.
+[ -f $HOME/.local/bin/env ] && source $HOME/.local/bin/env
 
 ## Environment
 # For ICC color correction with swaywm
@@ -42,6 +40,31 @@ export GDK_BACKEND=wayland
 autoload -Uz promptinit
 promptinit
 prompt achuie
+
+## Semantic prompt (OSC 133)
+# Marks prompt and command output so tmux/wezterm can jump between prompts and select output.
+# Ghostty's own shell integration already emits these outside of tmux.
+if [[ $TERM_PROGRAM != ghostty ]]; then
+    typeset -g _osc133_cmd_ran=0
+
+    function _osc133_precmd {
+        local ret=$?
+        if (( _osc133_cmd_ran )); then
+            print -rn -- $'\e]133;D;'"$ret"$'\e\\'
+            _osc133_cmd_ran=0
+        fi
+        print -rn -- $'\e]133;A\e\\'
+    }
+
+    function _osc133_preexec {
+        print -rn -- $'\e]133;C\e\\'
+        _osc133_cmd_ran=1
+    }
+
+    # First, so $? is still the command's exit status
+    precmd_functions=(_osc133_precmd $precmd_functions)
+    preexec_functions+=(_osc133_preexec)
+fi
 
 ## Aliases
 alias ls='ls --color=auto'
@@ -66,13 +89,17 @@ bindkey "^e" edit-command-line
 
 ## Completion
 autoload -Uz compinit
-compinit
+compinit -d ${ZDOTDIR:-$HOME}/.zcompdump
 
 zstyle ':completion:*' completer _expand _complete _ignored _approximate
 zstyle ':completion:*' max-errors 1 numeric
 zstyle ':completion:*' prompt 'errors: %e'
 zstyle ':completion:*' menu select
 zstyle :compinstall filename "$ZDOTDIR/.zshrc"
+
+## git worktree helper
+# After compinit; shellenv calls compdef
+[ -f $HOME/scripts/gwt ] && source <(gwt shellenv)
 
 ## Keys
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search

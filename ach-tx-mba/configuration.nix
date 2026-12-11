@@ -8,11 +8,27 @@
   # Managed by determinate-nixd
   nix.enable = false;
 
+  nixpkgs.overlays = [ (import ../overlays/azure-cli-deployments-pin.nix) ];
+
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "claude-code"
     "vscode"
     "vscode-extension-ms-vscode-remote-vscode-remote-extensionpack"
   ];
+
+  programs.zsh = {
+    # achuie's zshrc runs its own (cached) compinit; a second global one with a different fpath
+    # invalidates the dump and rebuilds it on every shell start.
+    enableGlobalCompInit = false;
+    enableBashCompletion = false;
+    # Keep completion for root and other users without their own zshrc.
+    interactiveShellInit = ''
+      if [[ ! -e ''${ZDOTDIR:-$HOME}/.zshrc ]]; then
+        autoload -U compinit && compinit
+        autoload -U bashcompinit && bashcompinit
+      fi
+    '';
+  };
 
   users.users.achuie = {
     name = "achuie";
@@ -41,6 +57,8 @@
 
           claude-code
           azure-cli
+          azure-storage-azcopy
+          bicep
           azure-functions-core-tools
           ansible
           ansible-lint
@@ -61,6 +79,10 @@
           '';
         };
       };
+      # compinit only rebuilds the dump when completion file count changes; drop it on switch to catch swaps.
+      home.activation.clearZcompdump = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run rm -f "$HOME/.zsh/.zcompdump"
+      '';
       xdg.configFile = {
         "tmux/tmux.conf".source = ./dots/tmux/tmux.conf;
         # "wezterm/wezterm.lua".source = ./dots/wezterm/wezterm.lua;
@@ -111,6 +133,12 @@
       "slack"
       "obsidian"
     ];
+  };
+
+  # Touch ID for sudo; reattach makes it work inside tmux
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    reattach = true;
   };
 
   services.tailscale.enable = true;
